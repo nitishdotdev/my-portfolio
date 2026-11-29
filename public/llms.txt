@@ -25,3 +25,5 @@ React, TypeScript, JavaScript, Node.js, Express.js, PostgreSQL, REST APIs, Java,
 
 - GitHub: https://github.com/nitishdotdev
 - LinkedIn: https://www.linkedin.com/in/nitishdotdev/
+- Instagram: https://www.instagram.com/nitishdotdev/
+- X: https://x.com/nitishdotdev

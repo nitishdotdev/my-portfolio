@@ -124,7 +124,7 @@ export const site = {
     github: "https://github.com/nitishdotdev",
     linkedin: "https://www.linkedin.com/in/nitishdotdev/",
     instagram: "https://www.instagram.com/nitishdotdev/",
-    twitter: "", // add exact profile URL if active
+    twitter: "https://x.com/nitishdotdev",
     resume: "https://nitishdotdev.vercel.app", // per update request: links to the live portfolio
     medium: "", // no publishing platform confirmed yet
   },

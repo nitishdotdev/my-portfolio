@@ -22,7 +22,7 @@ export function getStructuredData(path: string) {
     jobTitle: site.headlines.slice(0, 2),
     knowsAbout: Object.values(site.skillGroups).flat(),
     address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
-    sameAs: [site.socials.github, site.socials.linkedin],
+    sameAs: [site.socials.github, site.socials.linkedin, site.socials.instagram, site.socials.twitter].filter(Boolean),
   };
 
   const website = {

@@ -153,7 +153,7 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
   const [website] = nodes("WebSite");
   check(nodes("Person").length === 1 && person?.["@id"] === personId && person.name === "Nitish Kumar Singh" && person.alternateName === "nitishdotdev", "expected stable Person identity");
   check(nodes("WebSite").length === 1 && website?.["@id"] === siteId && website.creator?.["@id"] === personId, "expected stable WebSite identity and creator");
-  for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/"]) {
+  for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev"]) {
     check(person?.sameAs?.includes(profile), `Person.sameAs missing ${profile}`);
   }
 
@@ -234,7 +234,7 @@ export function runSeoChecks({ repoRoot = process.cwd(), artifact = "source", di
   ok(llms.startsWith("# Nitish Kumar Singh"), "llms.txt must start with the portfolio name");
   for (const path of indexable) ok(llms.includes(`${siteUrl}${path}`), `llms.txt missing ${path}`);
   for (const title of ["StudyKarle", "CampusBus", "StudyCanvas"]) ok(llms.includes(title), `llms.txt missing project ${title}`);
-  ok(llms.includes("https://github.com/nitishdotdev") && llms.includes("https://www.linkedin.com/in/nitishdotdev/"), "llms.txt must list verified profiles");
+  for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev"]) ok(llms.includes(profile), `llms.txt missing profile ${profile}`);
   ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(llms), "llms.txt must not include email addresses");
   ok(!llms.includes("/writing"), "llms.txt must not list the noindex Writing page");
 

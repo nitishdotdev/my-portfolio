@@ -107,6 +107,13 @@ export function Footer() {
               {site.name}
             </a>
           </p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-[var(--muted)]">
+            {[{ label: "Instagram", href: site.socials.instagram }, { label: "X", href: site.socials.twitter }].filter((link) => Boolean(link.href)).map((link) => (
+              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline focus-visible:underline">
+                {link.label}
+              </a>
+            ))}
+          </div>
           <p className="mt-1.5 font-mono text-[12px] text-[var(--soft)]">
             © {year} All rights reserved.
           </p>
