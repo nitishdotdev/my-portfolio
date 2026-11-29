@@ -2,6 +2,8 @@
 
 > Nitish Kumar Singh, known online as nitishdotdev, is a full-stack developer and product builder based in Delhi, India. He builds web products with React, TypeScript, Node.js, Express.js and PostgreSQL, and is a B.Tech CSE (AI & ML) student.
 
+Also known as: Nitish Singh, Nitish Kumar, Nitish, nitishdotdev.
+
 Canonical portfolio: https://nitishdotdev.vercel.app/
 
 ## Pages

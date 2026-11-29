@@ -44,6 +44,7 @@ export type OpenSourceContribution = {
  */
 export const site = {
   name: "Nitish Kumar Singh",
+  alternateNames: ["Nitish Singh", "Nitish Kumar", "Nitish", "nitishdotdev"],
   firstName: "Nitish",
   initials: "NKS",
   // Production canonical base. Change this one value when moving to a custom domain.
@@ -71,7 +72,7 @@ export const site = {
 
   about: {
     intro:
-      "Hey, I'm Nitish — a second-year B.Tech CSE (AI & ML) student who loves turning ideas into practical, well-built products. I enjoy building, shipping and continuously improving software.",
+      "Hey, I'm Nitish — also known as Nitish Singh, Nitish Kumar and nitishdotdev. I'm a second-year B.Tech CSE (AI & ML) student who loves turning ideas into practical, well-built products. I enjoy building, shipping and continuously improving software.",
     points: [
       {
         lead: "I build real products.",

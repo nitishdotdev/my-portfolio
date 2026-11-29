@@ -151,7 +151,10 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
   const siteId = `${siteUrl}/#website`;
   const [person] = nodes("Person");
   const [website] = nodes("WebSite");
-  check(nodes("Person").length === 1 && person?.["@id"] === personId && person.name === "Nitish Kumar Singh" && person.alternateName === "nitishdotdev", "expected stable Person identity");
+  check(nodes("Person").length === 1 && person?.["@id"] === personId && person.name === "Nitish Kumar Singh", "expected stable Person identity");
+  const expectedAliases = ["Nitish Singh", "Nitish Kumar", "Nitish", "nitishdotdev"];
+  const aliases = person?.alternateName;
+  check(Array.isArray(aliases) && aliases.length === expectedAliases.length && expectedAliases.every((alias) => aliases.includes(alias)), "Person.alternateName must contain the distinct public name variants");
   check(nodes("WebSite").length === 1 && website?.["@id"] === siteId && website.creator?.["@id"] === personId, "expected stable WebSite identity and creator");
   for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev"]) {
     check(person?.sameAs?.includes(profile), `Person.sameAs missing ${profile}`);
@@ -232,6 +235,7 @@ export function runSeoChecks({ repoRoot = process.cwd(), artifact = "source", di
   ok(/<meta name="robots" content="noindex/.test(notFound), "404.html must be noindex");
   ok(!/rel="canonical"/.test(notFound), "404.html must not declare a canonical URL");
   ok(llms.startsWith("# Nitish Kumar Singh"), "llms.txt must start with the portfolio name");
+  ok(llms.includes("Also known as: Nitish Singh, Nitish Kumar, Nitish, nitishdotdev."), "llms.txt missing public name variants");
   for (const path of indexable) ok(llms.includes(`${siteUrl}${path}`), `llms.txt missing ${path}`);
   for (const title of ["StudyKarle", "CampusBus", "StudyCanvas"]) ok(llms.includes(title), `llms.txt missing project ${title}`);
   for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev"]) ok(llms.includes(profile), `llms.txt missing profile ${profile}`);

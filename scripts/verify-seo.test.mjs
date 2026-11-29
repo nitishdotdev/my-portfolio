@@ -95,6 +95,11 @@ test("broken JSON-LD fails", () => {
   assert.ok(f.some((m) => m.includes("JSON-LD does not parse")));
 });
 
+test("missing Person alternate name fails", () => {
+  const f = failuresWith((d) => mutate(d, "dist/index.html", (s) => s.replace('"alternateName":["Nitish Singh","Nitish Kumar","Nitish","nitishdotdev"]', '"alternateName":["nitishdotdev"]')), "dist");
+  assert.ok(f.some((m) => m.includes("Person.alternateName")), f.join("\n"));
+});
+
 test("unresolved @id reference fails", () => {
   const f = failuresWith((d) =>
     mutate(d, "dist/index.html", (s) => s.replace('"mainEntity":{"@id":"https://nitishdotdev.vercel.app/#person"}', '"mainEntity":{"@id":"https://nitishdotdev.vercel.app/#missing"}')),

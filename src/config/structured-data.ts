@@ -15,7 +15,7 @@ export function getStructuredData(path: string) {
     "@type": "Person",
     "@id": personId,
     name: site.name,
-    alternateName: site.github.username,
+    alternateName: site.alternateNames,
     url: home,
     image: new URL(site.profileImages[0], home).href,
     description: getRouteMetadata("/").meta.name.description,
