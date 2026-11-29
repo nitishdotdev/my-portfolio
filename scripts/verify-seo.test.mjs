@@ -84,7 +84,7 @@ test("duplicate canonical fails", () => {
 
 test("relative social image URL fails", () => {
   const f = failuresWith((d) =>
-    mutate(d, "dist/index.html", (s) => s.replace('property="og:image" content="https://nitishdotdev.vercel.app/social-banner.png"', 'property="og:image" content="/social-banner.png"')),
+    mutate(d, "dist/index.html", (s) => s.replace('property="og:image" content="https://nitishdotdev.vercel.app/social-banner-v2.png"', 'property="og:image" content="/social-banner-v2.png"')),
     "dist",
   );
   assert.ok(f.some((m) => m.includes("og:image")));
@@ -189,7 +189,7 @@ test("built output with a wrong social banner size fails", () => {
   const f = failuresWith((d) => {
     // Replace the banner with a minimal 1x1 PNG so its dimensions are wrong.
     const onePixel = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
-    writeFileSync(join(d, "dist/social-banner.png"), onePixel);
+    writeFileSync(join(d, "dist/social-banner-v2.png"), onePixel);
   }, "dist");
   assert.ok(f.some((m) => m.includes("1200x630")));
 });
@@ -261,7 +261,7 @@ test("built routes and assets work via HTTP, and unknown URLs return 404", async
     const base = server.resolvedUrls.local[0];
     try {
       for (const path of ["/", "/projects", "/experience", "/contact", "/writing"]) {
-        const response = await fetch(new URL(path, base));
+        const response = await fetch(new URL(path, base), { headers: { "User-Agent": "Twitterbot/1.0" } });
         assert.equal(response.status, 200, path);
         assert.match(response.headers.get("content-type"), /text\/html/);
         const html = await response.text();
@@ -271,13 +271,13 @@ test("built routes and assets work via HTTP, and unknown URLs return 404", async
       assert.equal(missing.status, 404);
       await missing.arrayBuffer();
       for (const [path, mime] of [
-        ["/social-banner.png", "image/png"],
+        ["/social-banner-v2.png", "image/png"],
         ["/images/banner-768.webp", "image/webp"],
         ["/images/banner-1152.webp", "image/webp"],
         ["/fonts/instrument-serif/normal-latin.woff2", "font/woff2"],
         ["/fonts/jetbrains-mono/latin.woff2", "font/woff2"],
       ]) {
-        const asset = await fetch(new URL(path, base));
+        const asset = await fetch(new URL(path, base), { headers: { "User-Agent": "Twitterbot/1.0" } });
         assert.equal(asset.status, 200, path);
         assert.ok(asset.headers.get("content-type")?.startsWith(mime), path);
         await asset.arrayBuffer();
@@ -289,4 +289,18 @@ test("built routes and assets work via HTTP, and unknown URLs return 404", async
       await new Promise((resolve, reject) => server.httpServer.close((error) => error ? reject(error) : resolve()));
     }
   }
+});
+
+
+test("Twitterbot blocked fails", () => {
+  const f = failuresWith((d) => mutate(d, "public/robots.txt", (s) => s.replace("User-agent: Twitterbot\nAllow: /", "User-agent: Twitterbot\nDisallow: /")));
+  assert.ok(f.some((m) => m.includes("Twitterbot")));
+});
+test("missing large-image Twitter card fails", () => {
+  const f = failuresWith((d) => mutate(d, "dist/index.html", (s) => s.replace('name="twitter:card" content="summary_large_image"', 'name="twitter:card" content="summary"')), "dist");
+  assert.ok(f.some((m) => m.includes("twitter:card")));
+});
+test("wrong social image MIME metadata fails", () => {
+  const f = failuresWith((d) => mutate(d, "dist/index.html", (s) => s.replace('property="og:image:type" content="image/png"', 'property="og:image:type" content="text/html"')), "dist");
+  assert.ok(f.some((m) => m.includes("og:image:type")));
 });

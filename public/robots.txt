@@ -56,6 +56,10 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# Social link preview crawler.
+User-agent: Twitterbot
+Allow: /
+
 # User-initiated retrieval. Operators state that robots.txt rules may not apply
 # to these requests; listed for transparency only.
 User-agent: ChatGPT-User

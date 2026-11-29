@@ -75,13 +75,15 @@ export function getRouteMetadata(pathname: string) {
     ? "noindex, nofollow"
     : route.indexable ? "index, follow, max-image-preview:large" : "noindex, follow";
 
-  const imageAlt = `${site.name} (nitishdotdev), Full Stack Developer and Product Builder`;
+  const imageAlt = `${site.name}, Full-Stack Developer and Backend Engineer, with illustrated portrait and Delhi, India location`;
   const meta = {
     name: {
       author: site.name,
       description: route.description,
       robots,
       "twitter:card": "summary_large_image",
+      "twitter:site": "@nitishdotdev",
+      "twitter:creator": "@nitishdotdev",
       "twitter:title": route.title,
       "twitter:description": route.description,
       "twitter:image": SOCIAL_IMAGE_URL,
@@ -95,9 +97,10 @@ export function getRouteMetadata(pathname: string) {
       "og:description": route.description,
       "og:url": canonical,
       "og:image": SOCIAL_IMAGE_URL,
+      "og:image:type": "image/png",
       "og:image:width": "1200",
       "og:image:height": "630",
-      "og:image:alt": `${imageAlt}, featuring StudyKarle and CampusBus`,
+      "og:image:alt": imageAlt,
     },
   };
 

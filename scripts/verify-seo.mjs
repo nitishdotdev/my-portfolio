@@ -99,7 +99,8 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
     "og:title": title,
     "og:description": desc,
     "og:url": url,
-    "og:image": `${siteUrl}/social-banner.png`,
+    "og:image": `${siteUrl}/social-banner-v2.png`,
+    "og:image:type": "image/png",
     "og:image:width": "1200",
     "og:image:height": "630",
   })) {
@@ -110,8 +111,10 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
   for (const [key, value] of Object.entries({
     "twitter:title": title,
     "twitter:description": desc,
-    "twitter:image": `${siteUrl}/social-banner.png`,
+    "twitter:image": `${siteUrl}/social-banner-v2.png`,
     "twitter:card": "summary_large_image",
+    "twitter:site": "@nitishdotdev",
+    "twitter:creator": "@nitishdotdev",
   })) {
     check(meta(key) === value, `${key} must match ${value}`);
   }
@@ -254,7 +257,7 @@ export function runSeoChecks({ repoRoot = process.cwd(), artifact = "source", di
     for (const crawler of ["GPTBot", "ClaudeBot", "Applebot-Extended"]) {
       ok(rules(crawler) === "disallow: /", `${crawler} must be disallowed`);
     }
-    for (const crawler of ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "Claude-SearchBot", "Claude-User", "ChatGPT-User", "PerplexityBot", "Perplexity-User"]) {
+    for (const crawler of ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "Claude-SearchBot", "Claude-User", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Twitterbot"]) {
       ok(rules(crawler) === "allow: /", `${crawler} must be allowed`);
     }
 
@@ -278,9 +281,10 @@ print(json.dumps([el.text for el in root.findall('s:url/s:loc', ns)]))
     ok(!/<lastmod>/.test(sitemap), "do not add artificial lastmod timestamps");
   }
 
-  const banner = join(dir, "social-banner.png");
+  const banner = join(dir, "social-banner-v2.png");
   const png = existsSync(banner) ? readFileSync(banner) : Buffer.alloc(0);
-  ok(png.length >= 24 && png.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630, "social-banner.png must be a 1200x630 PNG");
+  ok(png.length <= 5 * 1024 * 1024, "social-banner-v2.png must not exceed 5 MiB");
+  ok(png.length >= 24 && png.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630, "social-banner-v2.png must be a 1200x630 PNG");
 
   if (artifact === "source") {
     const template = read(join(repoRoot, "index.html"));
