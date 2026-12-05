@@ -22,6 +22,7 @@ import { RouteSeo } from "@/components/route-seo";
 import { TabTitle } from "@/components/tab-title";
 import { GlobalShortcuts } from "@/components/global-shortcuts";
 import { ShortcutsHelp } from "@/components/shortcuts-help";
+import { CursorTrail } from "@/components/cursor-trail";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -102,6 +103,7 @@ export function App() {
             onTogglePalette={togglePalette}
             onOpenHelp={openHelp}
           />
+          <CursorTrail disabled={paletteOpen || helpOpen} />
           <div className="min-h-screen bg-[var(--bg)] font-sans text-[var(--fg)] antialiased transition-colors duration-300 relative">
             <Nav onOpenPalette={() => setPaletteOpen(true)} />
             <SideIndex />
