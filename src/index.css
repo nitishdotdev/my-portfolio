@@ -148,3 +148,67 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/*  View transitions (scoped per kind via html[data-vt])               */
+/* ------------------------------------------------------------------ */
+
+/* Theme: circular reveal. The clip-path is animated from JS; disable the default crossfade. */
+html[data-vt="theme"] *,
+html[data-vt="theme"] *::before,
+html[data-vt="theme"] *::after {
+  /* Stop colour transitions so the "new" snapshot is captured fully themed. */
+  transition: none !important;
+}
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-vt="theme"]::view-transition-old(root) { z-index: 1; }
+html[data-vt="theme"]::view-transition-new(root) { z-index: 2; }
+
+/* Route: small horizontal slide on the page content only. Nav, rails and overlays stay put. */
+html[data-vt="route"] main {
+  view-transition-name: page-content;
+}
+html[data-vt="route"]::view-transition-old(root),
+html[data-vt="route"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-vt="route"]::view-transition-group(page-content) {
+  animation: none;
+  overflow: clip;
+}
+html[data-vt="route"]::view-transition-old(page-content),
+html[data-vt="route"]::view-transition-new(page-content) {
+  mix-blend-mode: normal;
+}
+html[data-vt="route"]::view-transition-old(page-content) {
+  animation: vt-page-out 110ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+html[data-vt="route"]::view-transition-new(page-content) {
+  animation: vt-page-in 190ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--vt-dir, 1) * -20px));
+  }
+}
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--vt-dir, 1) * 20px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
