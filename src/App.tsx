@@ -19,6 +19,7 @@ import { CommandPalette } from "@/components/command-palette";
 import { WritingPage } from "@/pages/WritingPage";
 import { Konami } from "@/components/konami";
 import { RouteSeo } from "@/components/route-seo";
+import { TabTitle } from "@/components/tab-title";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -91,6 +92,7 @@ export function App() {
         <VisitorProvider>
           <ScrollToTop />
           <RouteSeo />
+          <TabTitle />
           <Konami />
           <div className="min-h-screen bg-[var(--bg)] font-sans text-[var(--fg)] antialiased transition-colors duration-300 relative">
             <Nav onOpenPalette={() => setPaletteOpen(true)} />
