@@ -70,14 +70,19 @@ export function runViewTransition(kind: TransitionKind, update: () => void, opti
   transition.ready.then(() => options.onReady?.()).catch(() => {
     /* Skipped or interrupted: the update has still been applied. */
   });
+  const cleanup = () => {
+    window.clearTimeout(safetyTimer);
+    if (active === entry) {
+      active = null;
+      delete root.dataset.vt;
+    }
+  };
+  // Safety net: a stuck transition must never leave the page with transitions disabled.
+  const safetyTimer = window.setTimeout(cleanup, 3000);
+
   transition.finished
     .catch(() => {
       /* Ignore: cleanup below must still run. */
     })
-    .finally(() => {
-      if (active === entry) {
-        active = null;
-        delete root.dataset.vt;
-      }
-    });
+    .finally(cleanup);
 }
