@@ -4,11 +4,12 @@ import { subscribePointer } from "@/lib/pointer-tracker";
 /** Activation: desktop-class layout, precise hovering pointer, enough exterior space, no reduced motion. */
 const MIN_VIEWPORT = 1024;
 const MIN_GUTTER = 60;
-const MAX_PARTICLES = 48;
-const SPAWN_DISTANCE = 9; // px of pointer travel per particle
-const LIFE_MIN = 300;
-const LIFE_MAX = 600;
-const PEAK_ALPHA = 0.42;
+const MAX_PARTICLES = 100;
+const SPAWN_DISTANCE = 5; // px of pointer travel between bursts
+const LIFE_MIN = 450;
+const LIFE_MAX = 850;
+const PEAK_ALPHA = 0.48;
+const SPAWN_SPREAD = 16;
 const EXCLUDE_PAD = 16;
 
 const MQ_FINE = "(hover: hover) and (pointer: fine)";
@@ -225,8 +226,8 @@ function TrailSurfaces({
       const angle = Math.random() * Math.PI * 2;
       const speed = 0.012 + Math.random() * 0.028; // px per ms: gentle drift
       p.active = true;
-      p.x = x + (Math.random() - 0.5) * 4;
-      p.y = y + (Math.random() - 0.5) * 4;
+      p.x = x + (Math.random() - 0.5) * SPAWN_SPREAD;
+      p.y = y + (Math.random() - 0.5) * SPAWN_SPREAD;
       p.vx = Math.cos(angle) * speed;
       p.vy = Math.sin(angle) * speed - 0.01;
       p.age = 0;
@@ -250,7 +251,10 @@ function TrailSurfaces({
       }
       if (lastSpawn && Math.hypot(e.clientX - lastSpawn.x, e.clientY - lastSpawn.y) < SPAWN_DISTANCE) return;
       lastSpawn = { x: e.clientX, y: e.clientY };
-      spawn(e.clientX, e.clientY);
+      const count = 2 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < count; i++) {
+        spawn(e.clientX, e.clientY);
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
