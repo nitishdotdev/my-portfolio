@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { subscribePointer } from "@/lib/pointer-tracker";
 
 /** Activation: desktop-class layout, precise hovering pointer, enough exterior space, no reduced motion. */
 const MIN_VIEWPORT = 1024;
@@ -253,7 +254,6 @@ function TrailSurfaces({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
       pending = e;
       if (!pendingFrame) pendingFrame = requestAnimationFrame(handleMove);
     };
@@ -265,18 +265,16 @@ function TrailSurfaces({
     };
 
     layout();
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    const unsubscribe = subscribePointer({ move: onPointerMove, leave: onLeave });
     window.addEventListener("resize", layout);
-    document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(layout) : null;
     const shell = document.querySelector("[data-content-shell]");
     if (shell) observer?.observe(shell);
 
     return () => {
-      window.removeEventListener("pointermove", onPointerMove);
+      unsubscribe();
       window.removeEventListener("resize", layout);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
       observer?.disconnect();
       if (pendingFrame) cancelAnimationFrame(pendingFrame);

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { subscribePointer } from "@/lib/pointer-tracker";
 
 const REACH = 20; // px beyond the icon bounds where the pull begins
 const MAX_SHIFT = 8; // px
@@ -64,7 +65,6 @@ export function Magnetic({ children }: { children: ReactNode }) {
     };
 
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
       last = event;
       if (!frame) frame = requestAnimationFrame(update);
     };
@@ -73,9 +73,7 @@ export function Magnetic({ children }: { children: ReactNode }) {
       release();
     };
 
-    document.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeaveWindow);
-    window.addEventListener("blur", onLeaveWindow);
+    const unsubscribe = subscribePointer({ move: onMove, leave: onLeaveWindow });
     const onPrefChange = () => {
       if (!enabled()) release();
     };
@@ -84,9 +82,7 @@ export function Magnetic({ children }: { children: ReactNode }) {
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
-      document.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeaveWindow);
-      window.removeEventListener("blur", onLeaveWindow);
+      unsubscribe();
       fine.removeEventListener("change", onPrefChange);
       reduced.removeEventListener("change", onPrefChange);
       inner.style.transform = "";
