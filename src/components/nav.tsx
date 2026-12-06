@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { TransitionLink as Link } from "@/components/transition-link";
 import { Shell } from "@/components/Layout";
 import { normalizePath } from "@/config/seo";
 import { site } from "@/config/site";
@@ -65,7 +66,8 @@ export function Nav({ onOpenPalette }: { onOpenPalette?: () => void }) {
 
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e.currentTarget)}
+            data-theme-toggle
             aria-label="Toggle theme"
             className="grid size-7 place-items-center rounded-full border border-[var(--line)] text-[var(--muted)] transition-all duration-300 hover:rotate-45 hover:text-[var(--fg)] cursor-pointer"
           >
@@ -89,7 +91,8 @@ export function Nav({ onOpenPalette }: { onOpenPalette?: () => void }) {
 
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e.currentTarget)}
+            data-theme-toggle
             aria-label="Toggle theme"
             className="grid size-8 place-items-center rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
           >

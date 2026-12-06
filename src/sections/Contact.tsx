@@ -2,6 +2,7 @@ import { Shell, SectionHeader } from "@/components/Layout";
 import { site } from "@/config/site";
 import { GitHubIcon, LinkedInIcon, MailIcon, FileIcon } from "@/components/icons";
 import { ArrowUpRight } from "lucide-react";
+import { Magnetic } from "@/components/magnetic";
 
 const GRID_COLS: Record<number, string> = {
   1: "sm:grid-cols-1",
@@ -41,9 +42,11 @@ export function Contact({ isPage = false }: { isPage?: boolean }) {
                   isLast ? "sm:border-r-0" : "sm:border-r"
                 }`}
               >
-                <span className="grid size-8 place-items-center rounded-lg border border-[var(--line)] bg-[var(--chip)] text-[var(--muted)] transition-colors group-hover:text-[var(--fg)]">
-                  <IconComponent className="size-4" />
-                </span>
+                <Magnetic>
+                  <span className="grid size-8 place-items-center rounded-lg border border-[var(--line)] bg-[var(--chip)] text-[var(--muted)] transition-colors group-hover:text-[var(--fg)]">
+                    <IconComponent className="size-4" />
+                  </span>
+                </Magnetic>
                 <span className="text-[var(--muted)] transition-colors group-hover:text-[var(--fg)]">
                   {l.label}
                 </span>

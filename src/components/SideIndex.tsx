@@ -43,7 +43,7 @@ export function SideIndex() {
   if (location.pathname !== "/") return null;
 
   return (
-    <aside className="fixed top-[26vh] left-[calc(50%+410px)] pointer-events-auto hidden xl:flex flex-col gap-3.5 z-30">
+    <aside data-trail-exclude className="fixed top-[26vh] left-[calc(50%+410px)] pointer-events-auto hidden xl:flex flex-col gap-3.5 z-30">
       <h3 className="font-mono text-[10px] font-bold tracking-[0.2em] text-[var(--soft)] uppercase mb-1">
         INDEX
       </h3>

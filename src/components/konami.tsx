@@ -11,6 +11,12 @@ const SEQUENCES = [
   ["s", "i", "n", "g", "h"],
 ];
 
+/** Longest run of an easter-egg sequence typed so far, so global shortcuts don't fire mid-sequence. */
+let typedProgress = 0;
+export function isEasterEggInProgress() {
+  return typedProgress >= 2;
+}
+
 export function Konami() {
   const [unlocked, setUnlocked] = useState(false);
 
@@ -37,6 +43,8 @@ export function Konami() {
         }
       });
 
+      typedProgress = hasUnlocked ? 0 : Math.max(0, ...positions);
+
       if (hasUnlocked) {
         setUnlocked(true);
         positions = SEQUENCES.map(() => 0);
@@ -44,7 +52,10 @@ export function Konami() {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      typedProgress = 0;
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const pieces = Array.from({ length: 40 });

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { TransitionLink as Link } from "@/components/transition-link";
 import { Shell, SectionHeader } from "@/components/Layout";
 import { site } from "@/config/site";
 import { ArrowUpRight, ArrowRight } from "lucide-react";

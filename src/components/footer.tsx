@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Shell, GapBand, SectionHeader } from "@/components/Layout";
 import { site } from "@/config/site";
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { TransitionLink as Link } from "@/components/transition-link";
 import { motion, AnimatePresence } from "framer-motion";
 
 const QUOTES = site.quotes;

@@ -19,6 +19,11 @@ import { CommandPalette } from "@/components/command-palette";
 import { WritingPage } from "@/pages/WritingPage";
 import { Konami } from "@/components/konami";
 import { RouteSeo } from "@/components/route-seo";
+import { TabTitle } from "@/components/tab-title";
+import { GlobalShortcuts } from "@/components/global-shortcuts";
+import { ShortcutsHelp } from "@/components/shortcuts-help";
+import { CursorTrail } from "@/components/cursor-trail";
+import { CustomCursor } from "@/components/custom-cursor";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -57,16 +62,16 @@ function MainLayout({ onOpenPalette }: { onOpenPalette: () => void }) {
 export function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  const [helpOpen, setHelpOpen] = useState(false);
+
+  const togglePalette = () => {
+    setHelpOpen(false);
+    setPaletteOpen((prev) => !prev);
+  };
+  const openHelp = () => {
+    setPaletteOpen(false);
+    setHelpOpen(true);
+  };
 
   // Dynamically load the cursor-following pixel cat (oneko.js)
   useEffect(() => {
@@ -91,7 +96,16 @@ export function App() {
         <VisitorProvider>
           <ScrollToTop />
           <RouteSeo />
+          <TabTitle />
           <Konami />
+          <GlobalShortcuts
+            paletteOpen={paletteOpen}
+            helpOpen={helpOpen}
+            onTogglePalette={togglePalette}
+            onOpenHelp={openHelp}
+          />
+          <CursorTrail disabled={paletteOpen || helpOpen} />
+          <CustomCursor />
           <div className="min-h-screen bg-[var(--bg)] font-sans text-[var(--fg)] antialiased transition-colors duration-300 relative">
             <Nav onOpenPalette={() => setPaletteOpen(true)} />
             <SideIndex />
@@ -107,7 +121,8 @@ export function App() {
             </main>
 
             <Footer />
-            <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+            <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenHelp={openHelp} />
+            <ShortcutsHelp open={helpOpen} onClose={() => setHelpOpen(false)} />
           </div>
         </VisitorProvider>
       </ThemeProvider>

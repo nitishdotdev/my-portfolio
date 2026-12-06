@@ -16,9 +16,13 @@ import {
   BookOpen,
   Mail,
   Briefcase,
-  GitMerge
+  GitMerge,
+  Keyboard
 } from "lucide-react";
-import { GitHubIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon, FileIcon } from "./icons";
+import { navigateWithTransition } from "@/lib/route-navigation";
+import { SHORTCUT_KEYS_BY_ID, displayKey } from "@/config/shortcuts";
+import { Kbd } from "./shortcuts-help";
 
 interface PaletteItem {
   id: string;
@@ -27,6 +31,8 @@ interface PaletteItem {
   subtitle?: string;
   icon: React.ReactNode;
   action: () => void;
+  /** Extra search terms that are not shown. */
+  keywords?: string;
 }
 
 export function CommandPalette({
@@ -34,11 +40,13 @@ export function CommandPalette({
   isOpen,
   onClose,
   setIsOpen,
+  onOpenHelp,
 }: {
   open?: boolean;
   isOpen?: boolean;
   onClose?: () => void;
   setIsOpen?: (open: boolean) => void;
+  onOpenHelp?: () => void;
 }) {
   const activeOpen = open ?? isOpen ?? false;
   const handleClose = () => {
@@ -52,6 +60,22 @@ export function CommandPalette({
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const go = (to: string) => {
+    navigateWithTransition(navigate, to);
+    handleClose();
+  };
+
+  // Restore focus to whatever opened the palette once it closes.
+  useEffect(() => {
+    if (activeOpen) {
+      restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    } else if (restoreFocusRef.current) {
+      restoreFocusRef.current.focus();
+      restoreFocusRef.current = null;
+    }
+  }, [activeOpen]);
 
   useEffect(() => {
     if (activeOpen) {
@@ -78,8 +102,7 @@ export function CommandPalette({
       subtitle: "Overview, highlights, and recent code",
       icon: <Compass size={16} />,
       action: () => {
-        navigate("/");
-        handleClose();
+        go("/");
       },
     },
     {
@@ -89,8 +112,7 @@ export function CommandPalette({
       subtitle: "Bio, experience, and full skills matrix",
       icon: <Terminal size={16} />,
       action: () => {
-        navigate("/#about");
-        handleClose();
+        go("/#about");
       },
     },
     {
@@ -100,8 +122,7 @@ export function CommandPalette({
       subtitle: "Browse all projects & live demos",
       icon: <Globe size={16} />,
       action: () => {
-        navigate("/projects");
-        handleClose();
+        go("/projects");
       },
     },
     {
@@ -111,8 +132,7 @@ export function CommandPalette({
       subtitle: "Independent projects",
       icon: <Briefcase size={16} />,
       action: () => {
-        navigate("/experience");
-        handleClose();
+        go("/experience");
       },
     },
     ...(site.openSourceContributions.length > 0
@@ -124,8 +144,7 @@ export function CommandPalette({
             subtitle: "Merged pull requests & contributions",
             icon: <GitMerge size={16} />,
             action: () => {
-              navigate("/#opensource");
-              handleClose();
+              go("/#opensource");
             },
           },
         ]
@@ -139,8 +158,7 @@ export function CommandPalette({
             subtitle: "Technical articles & blog posts",
             icon: <BookOpen size={16} />,
             action: () => {
-              navigate("/writing");
-              handleClose();
+              go("/writing");
             },
           },
         ]
@@ -152,8 +170,7 @@ export function CommandPalette({
       subtitle: "Social links, email, and contact form",
       icon: <Mail size={16} />,
       action: () => {
-        navigate("/contact");
-        handleClose();
+        go("/contact");
       },
     },
     ...site.projects.map((p) => ({
@@ -163,8 +180,7 @@ export function CommandPalette({
       subtitle: p.blurb,
       icon: <Globe size={16} />,
       action: () => {
-        navigate(`/projects?search=${encodeURIComponent(p.title)}`);
-        handleClose();
+        go(`/projects?search=${encodeURIComponent(p.title)}`);
       },
     })),
     {
@@ -174,8 +190,8 @@ export function CommandPalette({
       subtitle: theme === "dark" ? "Go light mode" : "Go dark mode",
       icon: theme === "dark" ? <Sun size={16} /> : <Moon size={16} />,
       action: () => {
-        toggleTheme();
         handleClose();
+        toggleTheme();
       },
     },
     ...(site.socials.github
@@ -193,6 +209,36 @@ export function CommandPalette({
           },
         ]
       : []),
+    ...(site.socials.linkedin
+      ? [
+          {
+            id: "action-linkedin",
+            category: "actions" as const,
+            title: "Open LinkedIn Profile",
+            subtitle: site.socials.linkedin.replace(/^https?:\/\/(www\.)?/, ""),
+            icon: <LinkedInIcon className="size-4" />,
+            action: () => {
+              window.open(site.socials.linkedin, "_blank", "noopener,noreferrer");
+              handleClose();
+            },
+          },
+        ]
+      : []),
+    ...(site.socials.resume
+      ? [
+          {
+            id: "action-resume",
+            category: "actions" as const,
+            title: "Open Resume",
+            subtitle: site.socials.resume.replace(/^https?:\/\//, ""),
+            icon: <FileIcon className="size-4" />,
+            action: () => {
+              window.open(site.socials.resume, "_blank", "noopener,noreferrer");
+              handleClose();
+            },
+          },
+        ]
+      : []),
     ...(site.email
       ? [
           {
@@ -205,6 +251,22 @@ export function CommandPalette({
           },
         ]
       : []),
+    ...(onOpenHelp
+      ? [
+          {
+            id: "action-shortcuts",
+            category: "actions" as const,
+            title: "Keyboard Shortcuts",
+            subtitle: "See every shortcut and turn single-key ones off",
+            keywords: "help keys hotkeys keybindings shortcuts keyboard ?",
+            icon: <Keyboard size={16} />,
+            action: () => {
+              handleClose();
+              onOpenHelp();
+            },
+          },
+        ]
+      : []),
   ];
 
   const filteredItems = items.filter((item) => {
@@ -213,6 +275,7 @@ export function CommandPalette({
     return (
       item.title.toLowerCase().includes(term) ||
       item.subtitle?.toLowerCase().includes(term) ||
+      item.keywords?.toLowerCase().includes(term) ||
       item.category.toLowerCase().includes(term)
     );
   });
@@ -220,13 +283,31 @@ export function CommandPalette({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!activeOpen) return;
+      if (e.isComposing || e.keyCode === 229) return; // let IME composition finish
 
-      if (e.key === "ArrowDown") {
+      if (e.key === "Tab") {
+        // Keep focus inside the dialog.
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>("input, button");
+        if (!focusable || focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (!dialogRef.current?.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
+        if (filteredItems.length) setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
+        if (filteredItems.length) setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
       } else if (e.key === "Enter") {
         e.preventDefault();
         if (filteredItems[selectedIndex]) {
@@ -262,6 +343,10 @@ export function CommandPalette({
           />
 
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
@@ -338,6 +423,13 @@ export function CommandPalette({
                                   </p>
                                 )}
                               </div>
+                              {SHORTCUT_KEYS_BY_ID[item.id] && (
+                                <span className="ml-auto flex shrink-0 items-center gap-1 [@media(hover:none)]:hidden" aria-hidden="true">
+                                  {SHORTCUT_KEYS_BY_ID[item.id].map((k, i) => (
+                                    <Kbd key={i}>{displayKey(k)}</Kbd>
+                                  ))}
+                                </span>
+                              )}
                               {isActive && (
                                 <ExternalLink size={12} className="opacity-60 text-white" />
                               )}
