@@ -148,7 +148,7 @@ export const site = {
       blurb:
         "An education resource platform for engineering students. It organizes notes, previous-year questions, solutions, assignments, and tutorials into a fast, mobile-friendly discovery experience.",
       story:
-        "The problem: study material for engineering courses is scattered across chat groups, drives, and personal folders. StudyKarle follows the academic structure students already use (year, semester, subject, unit, and files), so resources can be found where they belong in a course.\n\nThe stack: a React and Vite frontend, a Node.js and Express API, and PostgreSQL hosted on Neon, queried with Knex.js. The frontend is deployed on Vercel and the backend on Render. It includes admin workflows for uploading and managing resources, authentication with account linking, and search across the resource hierarchy.\n\nStatus: launched and in ongoing development.",
+        "AKTU study material was scattered across group chats and Drive folders. I made StudyKarle’s catalog browsable without an account so students can check whether it has what they need before they pay. For example, they can open Year 2 → Semester 4 → Python Programming (BCC402) and see the notes folder and a listed sessional paper.\n\nThe key decision was to separate finding a resource from opening it. The catalog shows the subject, course code, and available materials; protected files still require approved access. I kept the existing page URLs so links students had already shared still point to the right subject.",
       stack: ["React", "Vite", "Node.js", "Express.js", "PostgreSQL", "Neon", "Knex.js", "Vercel", "Render"],
       year: "",
       links: {
