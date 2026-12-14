@@ -128,7 +128,6 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
     if (src === "/images/banner.webp") check(alt?.trim(), "homepage banner needs descriptive alt text");
   }
   for (const phrase of expectedBody) check(body.includes(phrase), `initial main content missing "${phrase}"`);
-  check(!/localhost|127\.0\.0\.1|-git-|\.vercel\.app/.test(head.replaceAll(new URL(siteUrl).hostname, "")), "non-production host in metadata");
 
   const ld = [...head.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   check(ld.length === 1, "expected one JSON-LD script");
@@ -142,6 +141,16 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
   }
   check(Array.isArray(graph) && graph.length > 0, "missing JSON-LD graph");
   if (!Array.isArray(graph)) return;
+
+  // CampusBus is a separate production app. Exempt only its exact project URL,
+  // not the canonical tags, other project links, or any preview host.
+  const metadataGraph = graph.map((node) => {
+    if (node?.["@type"] !== "SoftwareApplication" || node.name !== "CampusBus" || node.url !== "https://mycampusbus.vercel.app/demo") return node;
+    const { url, ...remaining } = node;
+    return remaining;
+  });
+  const metadataToCheck = head.replace(ld[0]?.[0] ?? "", "") + JSON.stringify(metadataGraph);
+  check(!/localhost|127\.0\.0\.1|-git-|\.vercel\.app/.test(metadataToCheck.replaceAll(new URL(siteUrl).hostname, "")), "non-production host in metadata");
 
   const nodes = (type) => graph.filter((node) => node["@type"] === type);
   const ids = graph.map((node) => node["@id"]);
