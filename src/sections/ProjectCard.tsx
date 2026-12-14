@@ -77,7 +77,8 @@ export function ProjectCard({ project: p, index = 0 }: { project: Project; index
 
         {/* Project Header Info */}
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[16px] font-semibold tracking-wide text-[var(--fg)] group-hover:text-[var(--fg)]">
+          <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold tracking-wide text-[var(--fg)] group-hover:text-[var(--fg)]">
+            {p.logo && <img src={p.logo} alt="" width={18} height={18} decoding="async" className="size-[18px] shrink-0 object-contain" />}
             {p.title}
           </h3>
           <span className="font-mono text-xs text-[var(--soft)]">{p.year}</span>

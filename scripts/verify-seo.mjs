@@ -183,6 +183,13 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
     check(projects.length === 0 && sources.length === 0, "project entities belong on routes displaying project cards");
     return;
   }
+  for (const name of ["studykarle", "campusbus"]) {
+    const logoSrc = `/project-logos/${name}.svg`;
+    const logo = [...body.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag).find((tag) => tag.includes(`src="${logoSrc}"`));
+    check(logo?.includes('alt=""') && logo.includes('width="18"') && logo.includes('height="18"'),
+      `missing or non-decorative local project logo ${logoSrc}`);
+    check(body.includes(`src="/project-images/${name}.webp"`), `missing existing ${name} project screenshot`);
+  }
   for (const name of ["StudyKarle", "CampusBus", "StudyCanvas"]) {
     check(projects.some((item) => item.name === name), `structured data missing project ${name}`);
   }
