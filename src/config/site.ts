@@ -8,6 +8,7 @@ export type Project = {
   featured?: boolean;
   status?: string;
   image?: string;
+  logo?: string;
   categories?: ("Frontend" | "Backend" | "Fullstack")[];
 };
 
@@ -158,6 +159,7 @@ export const site = {
       featured: true,
       categories: ["Fullstack", "Backend"],
       image: "/project-images/studykarle.webp",
+      logo: "/project-logos/studykarle.svg",
     },
     {
       title: "CampusBus",
@@ -175,6 +177,7 @@ export const site = {
       featured: false,
       categories: ["Fullstack", "Backend"],
       image: "/project-images/campusbus.webp",
+      logo: "/project-logos/campusbus.svg",
     },
     {
       title: "StudyCanvas",
