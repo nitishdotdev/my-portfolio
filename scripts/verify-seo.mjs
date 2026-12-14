@@ -13,7 +13,7 @@ const ROUTES = {
   "/projects": {
     heading: "Projects",
     pageType: "CollectionPage",
-    body: ["StudyKarle", "CampusBus", "StudyCanvas", "An education resource platform", "A multi-college transport app", "https://studykarle.me", "https://github.com/nitishdotdev/StudyKarle", "https://github.com/nitishdotdev/campus-bus", "https://mycampusbus.vercel.app/demo", "https://studycanvas.me"],
+    body: ["StudyKarle", "CampusBus", "StudyCanvas", "An education resource platform", "A multi-college transport app", "https://www.studykarle.me/", "https://github.com/nitishdotdev/StudyKarle", "https://github.com/nitishdotdev/campus-bus", "https://mycampusbus.vercel.app/demo", "https://studycanvas.me"],
   },
   "/experience": {
     heading: "Independent Projects",
@@ -168,7 +168,7 @@ function verifyRoute({ path, html, siteUrl, preview, site, titles, descriptions,
   const aliases = person?.alternateName;
   check(Array.isArray(aliases) && aliases.length === expectedAliases.length && expectedAliases.every((alias) => aliases.includes(alias)), "Person.alternateName must contain the distinct public name variants");
   check(nodes("WebSite").length === 1 && website?.["@id"] === siteId && website.creator?.["@id"] === personId, "expected stable WebSite identity and creator");
-  for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev"]) {
+  for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev", "https://peerlist.io/nitishdotdev"]) {
     check(person?.sameAs?.includes(profile), `Person.sameAs missing ${profile}`);
   }
 
@@ -250,7 +250,12 @@ export function runSeoChecks({ repoRoot = process.cwd(), artifact = "source", di
   ok(llms.includes("Also known as: Nitish Singh, Nitish Kumar, Nitish, nitishdotdev."), "llms.txt missing public name variants");
   for (const path of indexable) ok(llms.includes(`${siteUrl}${path}`), `llms.txt missing ${path}`);
   for (const title of ["StudyKarle", "CampusBus", "StudyCanvas"]) ok(llms.includes(title), `llms.txt missing project ${title}`);
-  for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev"]) ok(llms.includes(profile), `llms.txt missing profile ${profile}`);
+  for (const profile of ["https://github.com/nitishdotdev", "https://www.linkedin.com/in/nitishdotdev/", "https://www.instagram.com/nitishdotdev/", "https://x.com/nitishdotdev", "https://peerlist.io/nitishdotdev"]) ok(llms.includes(profile), `llms.txt missing profile ${profile}`);
+  const campusBusSummary = llms.split("\n").find((line) => line.startsWith("- CampusBus:")) ?? "";
+  for (const required of ["https://mycampusbus.vercel.app/", "https://mycampusbus.vercel.app/demo", "https://github.com/nitishdotdev/campus-bus", "simulated trips"]) {
+    ok(campusBusSummary.includes(`<${required}>`) || (required === "simulated trips" && campusBusSummary.includes(required)), `llms.txt CampusBus summary missing ${required}`);
+  }
+  ok(!campusBusSummary.includes("https://github.com/nitishdotdev/CampusBus"), "llms.txt CampusBus summary contains stale source");
   ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(llms), "llms.txt must not include email addresses");
   ok(!llms.includes("/writing"), "llms.txt must not list the noindex Writing page");
 

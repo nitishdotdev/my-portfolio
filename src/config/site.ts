@@ -152,7 +152,7 @@ export const site = {
       stack: ["React", "Vite", "Node.js", "Express.js", "PostgreSQL", "Neon", "Knex.js", "Vercel", "Render"],
       year: "",
       links: {
-        live: "https://studykarle.me",
+        live: "https://www.studykarle.me/",
         source: "https://github.com/nitishdotdev/StudyKarle",
       },
       featured: true,
