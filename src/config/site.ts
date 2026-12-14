@@ -162,15 +162,16 @@ export const site = {
     {
       title: "CampusBus",
       blurb:
-        "A multi-college transport platform concept for bus tracking and route administration, designed around student, driver, and admin workflows.",
+        "A multi-college transport app for students, drivers, and college transport teams. Try a simulated trip in the public demo.",
       story:
-        "The problem: students wait at stops without knowing where their bus is, and colleges manage routes, vehicles, and drivers with little tooling. CampusBus is designed to serve multiple colleges from one platform instead of a single-campus demo.\n\nRoles: Student, Driver, and Admin. Admins create campuses, buses, routes, stops, drivers, and students and assign drivers. Driver accounts are managed by administrators, not public self-signup.\n\nDesigned for, and still in progress: driver location sharing, bus positions updated about every five seconds, map-based route views, alerts, and low-connectivity handling. These are planned or partially built and are not yet described as production features.\n\nStack: a Node.js API with PostgreSQL on Neon, deployed on Render, with a Vercel frontend. Work so far has focused on API integration, production configuration, and testing.",
+        "Students can find their bus, see its next stop, and get an ETA when tracking data supports one. Drivers manage assigned trips. College admins manage routes, assignments, and the fleet. The public demo uses simulated trips and ETAs; real-device GPS still needs a field test.",
       stack: ["Node.js", "PostgreSQL", "Neon", "Render", "Vercel"],
-      year: "",
+      year: "2026",
       links: {
-        source: "https://github.com/nitishdotdev/CampusBus",
+        live: "https://mycampusbus.vercel.app/demo",
+        source: "https://github.com/nitishdotdev/campus-bus",
       },
-      status: "In Development",
+      status: "Live",
       featured: false,
       categories: ["Fullstack", "Backend"],
       image: "/project-images/campusbus.webp",
