@@ -13,7 +13,7 @@ const ROUTES = {
   "/projects": {
     heading: "Projects",
     pageType: "CollectionPage",
-    body: ["StudyKarle", "CampusBus", "StudyCanvas", "An education resource platform", "A multi-college transport platform", "https://studykarle.me", "https://github.com/nitishdotdev/StudyKarle", "https://github.com/nitishdotdev/CampusBus", "https://studycanvas.me"],
+    body: ["StudyKarle", "CampusBus", "StudyCanvas", "An education resource platform", "A multi-college transport app", "https://studykarle.me", "https://github.com/nitishdotdev/StudyKarle", "https://github.com/nitishdotdev/campus-bus", "https://mycampusbus.vercel.app/demo", "https://studycanvas.me"],
   },
   "/experience": {
     heading: "Independent Projects",
