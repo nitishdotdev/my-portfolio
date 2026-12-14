@@ -58,6 +58,18 @@ test("baseline built output passes", () => {
   assert.deepEqual(failuresWith(null, "dist"), []);
 });
 
+test("missing verified Peerlist identity fails", () => {
+  const f = failuresWith((d) =>
+    mutate(d, "dist/index.html", (s) => s.replace(',"https://peerlist.io/nitishdotdev"', "")), "dist");
+  assert.ok(f.some((m) => m.includes("Person.sameAs missing https://peerlist.io/nitishdotdev")), f.join("\n"));
+});
+
+test("stale CampusBus source in llms.txt fails", () => {
+  const f = failuresWith((d) =>
+    mutate(d, "public/llms.txt", (s) => s.replace("github.com/nitishdotdev/campus-bus", "github.com/nitishdotdev/CampusBus")));
+  assert.ok(f.some((m) => m.includes("CampusBus summary contains stale source")), f.join("\n"));
+});
+
 test("wrong canonical host fails", () => {
   const f = failuresWith((d) =>
     mutate(d, "dist/index.html", (s) => s.replace('href="https://nitishdotdev.vercel.app/"', 'href="http://localhost:3000/"')),
@@ -200,7 +212,7 @@ test("missing writing noindex header fails", () => {
 });
 
 test("source mismatch between JSON-LD and site.ts fails", () => {
-  const f = failuresWith((d) => mutate(d, "src/config/site.ts", (s) => s.replace('live: "https://studykarle.me"', 'live: "https://example.com"')), "dist");
+  const f = failuresWith((d) => mutate(d, "src/config/site.ts", (s) => s.replace('live: "https://www.studykarle.me/"', 'live: "https://example.com"')), "dist");
   assert.ok(f.some((m) => m.includes("live URL for StudyKarle")));
 });
 
