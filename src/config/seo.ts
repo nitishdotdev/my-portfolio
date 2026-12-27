@@ -20,7 +20,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/": {
     title: "Nitish Kumar Singh | Full-Stack Developer",
     description:
-      "Nitish Kumar Singh (nitishdotdev) is a full-stack developer in Delhi building web products with React, TypeScript, Node.js, and PostgreSQL.",
+      "Nitish Kumar Singh (nitishdotdev) is a full-stack developer and open source contributor in Delhi building web products with React, Node.js and PostgreSQL.",
     indexable: true,
   },
   "/projects": {
@@ -32,7 +32,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/experience": {
     title: "Experience | Nitish Kumar Singh (nitishdotdev)",
     description:
-      "Explore Nitish Kumar Singh’s independent product work across React interfaces, Node.js APIs, authentication, PostgreSQL data models, and deployment.",
+      "Explore Nitish Kumar Singh’s independent product work across React, Node.js APIs and PostgreSQL, plus verified merged open source contributions to FOSSASIA.",
     indexable: true,
   },
   "/contact": {
