@@ -53,7 +53,8 @@ export function SideIndex() {
           <a
             key={item.id}
             href={`/#${item.id}`}
-            className={`group flex items-center gap-2.5 font-mono text-[12px] font-medium tracking-[0.05em] transition-all duration-300 ${isActive
+            aria-current={isActive ? "location" : undefined}
+            className={`group flex items-center gap-2.5 font-mono text-[12px] font-medium tracking-[0.05em] transition-all duration-300 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fg)] ${isActive
                 ? "text-[var(--fg)] font-semibold"
                 : "text-[var(--soft)] hover:text-[var(--muted)]"
               }`}

@@ -58,6 +58,31 @@ test("baseline built output passes", () => {
   assert.deepEqual(failuresWith(null, "dist"), []);
 });
 
+test("verified merged contributions are visible in the prerendered home and experience pages", () => {
+  const prs = [
+    ["1662", "Sync hero greeting with active audio language", "2026-12-26T19:06:55Z"],
+    ["1664", "Restore mobile navigation close icon", "2026-12-26T19:06:45Z"],
+  ];
+  for (const env of ["production", "preview"]) {
+    for (const route of ["index.html", "experience.html"]) {
+      const html = readFileSync(join(builds, env, route), "utf8");
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+      assert.match(main, /id="opensource"/);
+      const graph = JSON.parse(html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])["@graph"];
+      for (const [number, title, mergedAt] of prs) {
+        const url = `https://github.com/fossasia/voxbento/pull/${number}`;
+        assert.ok(main.includes(`href="${url}"`));
+        assert.ok(main.includes(title));
+        assert.ok(main.includes(`dateTime="${mergedAt}"`) || main.includes(`datetime="${mergedAt}"`));
+        assert.ok(graph.some((node) => node["@type"] === "CreativeWork" && node.url === url && node.name === title && node.author?.["@id"] === "https://nitishdotdev.vercel.app/#person"));
+      }
+      assert.match(main, />2<!-- --> Merged PRs</);
+    }
+    const llms = readFileSync(join(builds, env, "llms.txt"), "utf8");
+    for (const [number] of prs) assert.ok(llms.includes(`https://github.com/fossasia/voxbento/pull/${number}`));
+  }
+});
+
 test("missing verified Peerlist identity fails", () => {
   const f = failuresWith((d) =>
     mutate(d, "dist/index.html", (s) => s.replace(',"https://peerlist.io/nitishdotdev"', "")), "dist");
