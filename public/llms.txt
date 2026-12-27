@@ -10,7 +10,7 @@ Canonical portfolio: https://nitishdotdev.vercel.app/
 
 - [Home](https://nitishdotdev.vercel.app/): introduction, skills, and featured projects
 - [Projects](https://nitishdotdev.vercel.app/projects): all projects with descriptions and links
-- [Experience](https://nitishdotdev.vercel.app/experience): independent product-building work
+- [Experience](https://nitishdotdev.vercel.app/experience): independent product-building work and verified open source contributions
 - [Contact](https://nitishdotdev.vercel.app/contact): how to get in touch
 
 ## Projects
@@ -18,6 +18,11 @@ Canonical portfolio: https://nitishdotdev.vercel.app/
 - StudyKarle: an education resource platform for engineering students. It organizes notes, previous-year questions, solutions, assignments and tutorials by year, semester, subject and unit. Live: <https://www.studykarle.me/>. Source: https://github.com/nitishdotdev/StudyKarle. Stack: React, Vite, Node.js, Express.js, PostgreSQL, Knex.js.
 - CampusBus: a campus transportation platform for students, drivers and college admins. The public demo uses simulated trips. Website: <https://mycampusbus.vercel.app/>. Demo: <https://mycampusbus.vercel.app/demo>. Source: <https://github.com/nitishdotdev/campus-bus>. Stack: Node.js, PostgreSQL.
 - StudyCanvas: an earlier digital note-writing web app and the first step toward StudyKarle. Live: https://studycanvas.me.
+
+## Open Source
+
+- [FOSSASIA VoxBento PR #1662](https://github.com/fossasia/voxbento/pull/1662) (merged): synchronized multilingual homepage greetings and the AI indicator with the active audio channel, respected reduced-motion preferences, and added regression tests.
+- [FOSSASIA VoxBento PR #1664](https://github.com/fossasia/voxbento/pull/1664) (merged): restored responsive navigation close behavior, accessible labels and ARIA state, Escape dismissal and focus restoration, with regression tests.
 
 ## Skills
 
