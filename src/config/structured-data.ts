@@ -77,6 +77,18 @@ export function getStructuredData(path: string) {
     })),
   };
 
+  const contributionGraph = path === "/" || path === "/experience"
+    ? site.openSourceContributions.map((pr) => ({
+        "@type": "CreativeWork",
+        "@id": pr.url,
+        url: pr.url,
+        name: pr.title,
+        description: pr.description,
+        identifier: `${pr.repo}#${pr.prNumber}`,
+        author: personRef,
+      }))
+    : [];
+
   const page = {
     "@type": path === "/" ? "ProfilePage" : path === "/projects" ? "CollectionPage" : path === "/contact" ? "ContactPage" : "WebPage",
     "@id": `${canonical}#${path === "/" ? "profilepage" : "webpage"}`,
@@ -87,11 +99,13 @@ export function getStructuredData(path: string) {
     isPartOf: reference(websiteId),
     about: personRef,
     mainEntity: path === "/" ? personRef : path === "/projects" ? reference(list["@id"]) : undefined,
-    mentions: path === "/" ? projectIds.map(reference) : undefined,
+    mentions: path === "/" || path === "/experience"
+      ? [...projectIds, ...contributionGraph.map((pr) => pr["@id"])].map(reference)
+      : undefined,
   };
 
   return {
     "@context": "https://schema.org",
-    "@graph": [person, website, page, ...projectGraph, ...(path === "/projects" ? [list] : [])],
+    "@graph": [person, website, page, ...projectGraph, ...contributionGraph, ...(path === "/projects" ? [list] : [])],
   };
 }
