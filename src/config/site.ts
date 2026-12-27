@@ -34,6 +34,7 @@ export type OpenSourceContribution = {
   prNumber: number;
   url: string;
   status: "Merged";
+  mergedAt?: string;
   description: string;
   technologies: string[];
 };
@@ -50,7 +51,7 @@ export const site = {
   initials: "NKS",
   // Production canonical base. Change this one value when moving to a custom domain.
   url: "https://nitishdotdev.vercel.app",
-  role: "Full-Stack Developer · Backend Engineer · Clean Code Advocate",
+  role: "Full-Stack Developer · Backend Engineer · Clean Code Advocate · Open Source Contributor",
   location: "Delhi, India",
   timezone: "Asia/Kolkata",
 
@@ -69,6 +70,7 @@ export const site = {
     "Full-Stack Developer",
     "Backend Engineer",
     "Clean Code Advocate",
+    "Open Source Contributor",
   ],
 
   about: {
@@ -210,7 +212,28 @@ export const site = {
   writing: [] as Post[],
 
   // Add verified PRs as they are merged (see MY_INFO.md section 7).
-  openSourceContributions: [] as OpenSourceContribution[],
+  openSourceContributions: [
+    {
+      title: "Sync hero greeting with active audio language",
+      repo: "fossasia/voxbento",
+      prNumber: 1662,
+      url: "https://github.com/fossasia/voxbento/pull/1662",
+      status: "Merged",
+      mergedAt: "2026-12-26T19:06:55Z",
+      description: "Synchronized multilingual greetings on FOSSASIA's VoxBento homepage with the active audio channel, updated the AI indicator for translated audio, respected reduced-motion preferences, and added automated regression coverage.",
+      technologies: ["JavaScript", "CSS", "HTML", "Internationalization", "Testing"],
+    },
+    {
+      title: "Restore mobile navigation close icon",
+      repo: "fossasia/voxbento",
+      prNumber: 1664,
+      url: "https://github.com/fossasia/voxbento/pull/1664",
+      status: "Merged",
+      mergedAt: "2026-12-26T19:06:45Z",
+      description: "Fixed responsive navigation state synchronization on FOSSASIA's VoxBento homepage, including accessible labels and ARIA attributes, Escape dismissal, and keyboard focus restoration. Added automated regression coverage.",
+      technologies: ["JavaScript", "CSS", "Accessibility", "ARIA", "Testing"],
+    },
+  ] as OpenSourceContribution[],
 
   github: {
     username: "nitishdotdev",
