@@ -141,7 +141,8 @@ export function CommandPalette({
             id: "nav-opensource",
             category: "navigation" as const,
             title: "Go to Open Source",
-            subtitle: "Merged pull requests & contributions",
+            subtitle: `${site.openSourceContributions.length} merged pull requests & contributions`,
+            keywords: "open source opensource oss contribution contributions pull requests pr prs merged",
             icon: <GitMerge size={16} />,
             action: () => {
               go("/#opensource");
