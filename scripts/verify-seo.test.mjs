@@ -121,7 +121,7 @@ test("duplicate canonical fails", () => {
 
 test("relative social image URL fails", () => {
   const f = failuresWith((d) =>
-    mutate(d, "dist/index.html", (s) => s.replace('property="og:image" content="https://nitishdotdev.vercel.app/social-banner-v2.png"', 'property="og:image" content="/social-banner-v2.png"')),
+    mutate(d, "dist/index.html", (s) => s.replace('property="og:image" content="https://nitishdotdev.vercel.app/social-banner-v3.png"', 'property="og:image" content="/social-banner-v3.png"')),
     "dist",
   );
   assert.ok(f.some((m) => m.includes("og:image")));
@@ -226,7 +226,7 @@ test("built output with a wrong social banner size fails", () => {
   const f = failuresWith((d) => {
     // Replace the banner with a minimal 1x1 PNG so its dimensions are wrong.
     const onePixel = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
-    writeFileSync(join(d, "dist/social-banner-v2.png"), onePixel);
+    writeFileSync(join(d, "dist/social-banner-v3.png"), onePixel);
   }, "dist");
   assert.ok(f.some((m) => m.includes("1200x630")));
 });
@@ -308,7 +308,7 @@ test("built routes and assets work via HTTP, and unknown URLs return 404", async
       assert.equal(missing.status, 404);
       await missing.arrayBuffer();
       for (const [path, mime] of [
-        ["/social-banner-v2.png", "image/png"],
+        ["/social-banner-v3.png", "image/png"],
         ["/images/banner-768.webp", "image/webp"],
         ["/images/banner-1152.webp", "image/webp"],
         ["/fonts/instrument-serif/normal-latin.woff2", "font/woff2"],
